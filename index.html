@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Roof inspection callback demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Visual language borrowed from goudegroup.com: navy field, baby blue ink, Playfair Display over Inter, pill controls, ruled sections. */
+  :root {
+    --navy:#071426; --navy-2:#0e2341; --navy-3:#163257;
+    --baby:#a9d8ef; --baby-2:#c6e4f4; --baby-3:#7fc0e2; --cream:#fbf8f1;
+    --rule:rgba(169,216,239,.3); --error:#ffb4a8;
+    --display:"Playfair Display",Georgia,"Times New Roman",serif;
+    --body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    color-scheme:dark;
+  }
+  * { box-sizing:border-box }
+  html { background:var(--navy); -webkit-text-size-adjust:100% }
+  body { margin:0; background:var(--navy); color:var(--baby); font:400 17px/1.55 var(--body); -webkit-font-smoothing:antialiased; caret-color:var(--cream); }
+  ::selection { background:var(--baby); color:var(--navy) }
+  main { max-width:38rem; margin:0 auto; padding-block:clamp(40px,8vw,96px) 72px;
+         padding-left:max(20px, env(safe-area-inset-left, 0px)); padding-right:max(20px, env(safe-area-inset-right, 0px)); }
+  h1 { font-family:var(--display); font-weight:500; font-size:clamp(40px,9vw,68px); line-height:1; letter-spacing:-.02em; margin:0; text-wrap:balance; color:var(--baby); }
+  h1 span { display:block; color:var(--baby-2); padding-left:clamp(0px,5vw,48px); }
+  .lead { margin:24px 0 0; max-width:32rem; color:var(--baby-2); }
+
+  form { margin-top:clamp(32px,5vw,48px); border-top:2px solid var(--baby); padding-top:clamp(24px,4vw,32px); }
+  .field + .field { margin-top:20px }
+  label { display:block; font-weight:600; font-size:15px; color:var(--baby); margin-bottom:8px; }
+  input:not([type=checkbox]), select {
+    width:100%; height:54px; font:inherit; color:var(--cream); background:var(--navy-2);
+    border:1px solid var(--rule); border-radius:10px; padding:0 16px; appearance:none;
+    transition:border-color .2s ease-out, background-color .2s ease-out;
+  }
+  select { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a9d8ef' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 18px center; padding-right:44px; }
+  select option { background:var(--navy-2); color:var(--cream) }
+  input:not([type=checkbox]):hover, select:hover { border-color:var(--baby) }
+  input:-webkit-autofill { -webkit-text-fill-color:var(--cream); box-shadow:inset 0 0 0 60px var(--navy-2); }
+  :focus-visible { outline:2px solid var(--cream); outline-offset:3px; }
+  .field.bad input { border-color:var(--error) }
+  .err { display:none; margin:8px 0 0; font-size:15px; color:var(--error); }
+  .field.bad .err { display:block }
+
+  .consent { display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start; margin-top:28px; }
+  .consent input { width:22px; height:22px; margin:2px 0 0; accent-color:var(--baby); }
+  .consent label { font-weight:400; font-size:15px; line-height:1.5; color:var(--baby-2); margin:0; }
+  .consent.bad label { color:var(--error) }
+
+  .actions { display:grid; gap:12px; margin-top:28px; }
+  button { font:600 16px/1 var(--body); min-height:54px; padding:16px 26px; border-radius:999px; cursor:pointer;
+           border:2px solid var(--baby); transition:background-color .2s ease-out, color .2s ease-out, border-color .2s ease-out, transform .1s ease-out; }
+  button:active { transform:scale(.985) }
+  .primary { background:var(--baby); color:var(--navy); }
+  .primary:hover { background:var(--baby-2); border-color:var(--baby-2) }
+  .secondary { background:transparent; color:var(--baby); }
+  .secondary:hover { background:var(--baby); color:var(--navy) }
+  button[disabled] { opacity:.5; cursor:not-allowed; transform:none }
+
+  .live { margin-top:clamp(32px,5vw,48px); border-top:2px solid var(--baby); padding-top:clamp(20px,3vw,28px);
+          opacity:0; transform:translateY(10px); transition:opacity .4s cubic-bezier(.16,1,.3,1), transform .4s cubic-bezier(.16,1,.3,1); }
+  .live.on { opacity:1; transform:none }
+  .live dl { margin:0 }
+  .live dt { font-size:15px; color:var(--baby-2); }
+  .live dd { margin:0 }
+  .clock { font-family:var(--display); font-weight:500; font-size:clamp(56px,15vw,96px); line-height:.95; letter-spacing:-.03em;
+           font-variant-numeric:lining-nums tabular-nums; color:var(--baby-3); transition:color .5s ease-out; }
+  .live.connected .clock { color:var(--cream) }
+  .status { margin:14px 0 0; font-weight:500; color:var(--cream); }
+  .live .secondary { margin-top:22px; width:100%; }
+
+  .notes { margin:clamp(32px,5vw,48px) 0 0; padding:0; list-style:none; border-top:1px solid var(--rule); font-size:15px; color:var(--baby-2); }
+  .notes li { padding:14px 0; border-bottom:1px solid var(--rule); }
+  .notes b { color:var(--baby); font-weight:600 }
+  .credit { margin:28px 0 0; font-size:14px; color:var(--baby-3); }
+  [hidden] { display:none !important }
+  @media (min-width:560px) { .actions:not(:has([hidden])) { grid-template-columns:1fr 1fr } }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Send the form. <span>It calls you back.</span></h1>
+  <p class="lead">A lead that waits 15 hours has usually called someone else. This form starts a call from an AI assistant in seconds. The roofing company is fictional, so no visit will happen.</p>
+
+  <form id="lead" novalidate>
+    <div class="field">
+      <label for="first">First name</label>
+      <input id="first" name="first" autocomplete="given-name" required aria-describedby="first-err">
+      <p class="err" id="first-err">Enter your first name so the assistant knows who to ask for.</p>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-err">
+      <p class="err" id="email-err">Enter an email like name@example.com. The calendar invite goes there.</p>
+    </div>
+    <div class="field">
+      <label for="addr">Property address or ZIP code</label>
+      <input id="addr" name="addr" autocomplete="street-address" required aria-describedby="addr-err">
+      <p class="err" id="addr-err">Enter the address or just the ZIP code.</p>
+    </div>
+    <div class="field">
+      <label for="need">What do you need?</label>
+      <select id="need" name="need">
+        <option value="a roof inspection">A roof inspection</option>
+        <option value="help with a roof leak">Help with a leak</option>
+        <option value="a check after storm damage">A check after storm damage</option>
+        <option value="an estimate to replace an old roof">An estimate to replace an old roof</option>
+        <option value="a quote for a commercial roof">A quote for a commercial roof</option>
+      </select>
+    </div>
+    <div class="consent" id="consent">
+      <input id="ok" type="checkbox" required>
+      <label for="ok">I agree to get a call from an AI assistant about this request. The call is recorded.</label>
+    </div>
+    <div class="actions">
+      <button class="primary" type="submit" data-mode="web">Talk in this browser</button>
+      <button class="secondary" type="submit" data-mode="phone">Call my phone</button>
+    </div>
+  </form>
+
+  <section class="live" id="live" hidden aria-label="Callback status">
+    <dl>
+      <dt>Time since you sent the form</dt>
+      <dd class="clock" id="clock">0.0 s</dd>
+    </dl>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <button class="secondary" id="hang" type="button" hidden>End call</button>
+  </section>
+
+  <ul class="notes">
+    <li><b>Booking is real.</b> If you accept a time, a calendar invite goes to the email above.</li>
+    <li><b>Ask for a person on the phone call.</b> A real phone rings while you stay on the line. A browser call cannot be transferred, so there the assistant books instead and marks the lead as a priority.</li>
+    <li><b>The browser call needs your microphone.</b></li>
+  </ul>
+  <p class="credit">Demo built by LFSA Digital. The roofing company is fictional.</p>
+</main>
+
+<script type="module">
+// Filled in before publishing. A Retell public key is made to sit in page code: it only works from the allowed domain.
+const CONFIG = {
+  publicKey: "public_key_8463f4aaf4d6e6df645a7",
+  agentId: "agent_f52cbface2540b79cd6c7224e9",
+  callbackNumber: "+17372924041"
+};
+const ready = !CONFIG.publicKey.includes("HERE");
+const phoneReady = ready && !CONFIG.callbackNumber.includes("HERE");
+const $ = (id) => document.getElementById(id);
+const form = $("lead"), live = $("live");
+let t0 = 0, timer = 0, call = null;
+
+if (!phoneReady) form.querySelector('[data-mode="phone"]').hidden = true;
+
+function tick() { $("clock").textContent = ((performance.now() - t0) / 1000).toFixed(1) + " s"; }
+function status(text) { $("status").textContent = text; }
+function stopClock() { clearInterval(timer); }
+function busy(on) { form.querySelectorAll("button").forEach((b) => (b.disabled = on)); }
+function vars() {
+  return {
+    company_name: "Goude Demo Roofing",
+    lead_first_name: form.first.value.trim(),
+    lead_email: form.email.value.trim(),
+    property_address: form.addr.value.trim(),
+    service_requested: form.need.value,
+    submitted_ago: "a few seconds ago"
+  };
+}
+function validate() {
+  let firstBad = null;
+  for (const el of [form.first, form.email, form.addr]) {
+    const bad = !el.checkValidity();
+    el.closest(".field").classList.toggle("bad", bad);
+    el.setAttribute("aria-invalid", bad);
+    if (bad && !firstBad) firstBad = el;
+  }
+  const noConsent = !$("ok").checked;
+  $("consent").classList.toggle("bad", noConsent);
+  if (noConsent && !firstBad) firstBad = $("ok");
+  firstBad?.focus();
+  return !firstBad;
+}
+form.addEventListener("input", (e) => e.target.closest(".field, .consent")?.classList.remove("bad"));
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!validate()) return;
+  const mode = e.submitter?.dataset.mode || "web";
+  live.hidden = false; requestAnimationFrame(() => live.classList.add("on"));
+  live.classList.remove("connected");
+  if (!ready) { $("clock").textContent = "0.0 s"; status("This page is not connected to the assistant yet."); return; }
+  t0 = performance.now(); stopClock(); timer = setInterval(tick, 100); busy(true);
+  if (mode === "phone") return startPhone();
+  status("Connecting. Allow the microphone if your browser asks.");
+  try {
+    const { RetellClient } = await import("https://cdn.jsdelivr.net/npm/retell-client-js-sdk@3.0.4/+esm");
+    const client = new RetellClient({ key: CONFIG.publicKey });
+    call = client.createWebCall({
+      agent_id: CONFIG.agentId,
+      retell_llm_dynamic_variables: vars(),
+      metadata: { source: "goude-test-page", mode: "web" },
+      hooks: {
+        onStatus: (s) => {
+          if (s === "live") { stopClock(); tick(); live.classList.add("connected"); status("The assistant is on the line."); $("hang").hidden = false; }
+          if (s === "ended") done("Call ended. Send the form again to start another one.");
+        },
+        onEnd: () => done(),
+        onError: (err) => fail(err)
+      }
+    });
+  } catch (err) { fail(err); }
+});
+$("hang").addEventListener("click", () => call?.end());
+
+function done(text) { stopClock(); busy(false); $("hang").hidden = true; if (text) status(text); }
+function fail(err) {
+  const denied = /permission|notallowed|denied/i.test(String(err?.name) + String(err?.message));
+  done(denied ? "The microphone is blocked. Allow it in the address bar, then send the form again."
+              : "The call did not start. Check your connection and send the form again.");
+}
+function startPhone() {
+  status("Confirm your number in the window that opened. Your phone rings right after.");
+  busy(false);
+  document.getElementById("retell-widget")?.remove();
+  const s = document.createElement("script");
+  s.id = "retell-widget";
+  s.src = "https://dashboard.retellai.com/retell-widget-v2.js";
+  const d = { widget: "callback", publicKey: CONFIG.publicKey, agentId: CONFIG.agentId, phoneNumber: CONFIG.callbackNumber,
+              title: "Confirm your number", countries: "US", autoOpen: "true", color: "#071426", dynamic: JSON.stringify(vars()) };
+  for (const [k, v] of Object.entries(d)) s.dataset[k] = v;
+  document.head.appendChild(s);
+}
+</script>
+</body>
+</html>
