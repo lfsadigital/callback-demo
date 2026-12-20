@@ -45,6 +45,8 @@
   .err { display:none; margin:8px 0 0; font-size:15px; color:var(--error); }
   .field.bad .err { display:block }
 
+  .opt { font-weight:400; color:var(--baby-2); margin-left:6px }
+  ::placeholder { color:var(--baby-3); opacity:.6 }
   .consent { display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start; margin-top:28px; }
   .consent input { width:22px; height:22px; margin:2px 0 0; accent-color:var(--baby); }
   .consent label { font-weight:400; font-size:15px; line-height:1.5; color:var(--baby-2); margin:0; }
@@ -103,6 +105,11 @@
       <p class="err" id="addr-err">Enter the address or just the ZIP code.</p>
     </div>
     <div class="field">
+      <label for="phone">Mobile number <span class="opt">US only. Needed for "Call my phone".</span></label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(813) 555-0142" aria-describedby="phone-err">
+      <p class="err" id="phone-err">Enter a 10-digit US mobile number, or use "Talk in this browser".</p>
+    </div>
+    <div class="field">
       <label for="need">What do you need?</label>
       <select id="need" name="need">
         <option value="a roof inspection">A roof inspection</option>
@@ -144,10 +151,10 @@
 const CONFIG = {
   publicKey: "public_key_8463f4aaf4d6e6df645a7",
   agentId: "agent_f52cbface2540b79cd6c7224e9",
-  callbackNumber: "+17372924041"
+  startCallUrl: "https://mgftwsbwgziieukqnexr.supabase.co/functions/v1/start-call"
 };
 const ready = !CONFIG.publicKey.includes("HERE");
-const phoneReady = ready && !CONFIG.callbackNumber.includes("HERE");
+const phoneReady = ready && !!CONFIG.startCallUrl;
 const $ = (id) => document.getElementById(id);
 const form = $("lead"), live = $("live");
 let t0 = 0, timer = 0, call = null;
@@ -165,10 +172,12 @@ function vars() {
     lead_email: form.email.value.trim(),
     property_address: form.addr.value.trim(),
     service_requested: form.need.value,
-    submitted_ago: "a few seconds ago"
+    submitted_ago: "a few seconds ago",
+    call_channel: "web"
   };
 }
-function validate() {
+const usDigits = () => form.phone.value.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+function validate(mode) {
   let firstBad = null;
   for (const el of [form.first, form.email, form.addr]) {
     const bad = !el.checkValidity();
@@ -176,6 +185,10 @@ function validate() {
     el.setAttribute("aria-invalid", bad);
     if (bad && !firstBad) firstBad = el;
   }
+  const badPhone = mode === "phone" ? !/^[2-9]\d{2}[2-9]\d{6}$/.test(usDigits()) : false;
+  form.phone.closest(".field").classList.toggle("bad", badPhone);
+  form.phone.setAttribute("aria-invalid", badPhone);
+  if (badPhone && !firstBad) firstBad = form.phone;
   const noConsent = !$("ok").checked;
   $("consent").classList.toggle("bad", noConsent);
   if (noConsent && !firstBad) firstBad = $("ok");
@@ -186,8 +199,8 @@ form.addEventListener("input", (e) => e.target.closest(".field, .consent")?.clas
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (!validate()) return;
   const mode = e.submitter?.dataset.mode || "web";
+  if (!validate(mode)) return;
   live.hidden = false; requestAnimationFrame(() => live.classList.add("on"));
   live.classList.remove("connected");
   if (!ready) { $("clock").textContent = "0.0 s"; status("This page is not connected to the assistant yet."); return; }
@@ -220,17 +233,32 @@ function fail(err) {
   done(denied ? "The microphone is blocked. Allow it in the address bar, then send the form again."
               : "The call did not start. Check your connection and send the form again.");
 }
-function startPhone() {
-  status("Confirm your number in the window that opened. Your phone rings right after.");
-  busy(false);
-  document.getElementById("retell-widget")?.remove();
-  const s = document.createElement("script");
-  s.id = "retell-widget";
-  s.src = "https://dashboard.retellai.com/retell-widget-v2.js";
-  const d = { widget: "callback", publicKey: CONFIG.publicKey, agentId: CONFIG.agentId, phoneNumber: CONFIG.callbackNumber,
-              title: "Confirm your number", countries: "US", autoOpen: "true", color: "#071426", dynamic: JSON.stringify(vars()) };
-  for (const [k, v] of Object.entries(d)) s.dataset[k] = v;
-  document.head.appendChild(s);
+const PHONE_FAIL = {
+  dial_no_answer: "Your phone rang but nobody picked up. Send the form again to retry.",
+  dial_busy: "Your line was busy. Send the form again to retry.",
+  user_declined: "The call was declined. Send the form again to retry.",
+  invalid_destination: "That number could not be dialed. Check it and send the form again."
+};
+async function startPhone() {
+  status("Calling your phone now.");
+  let id;
+  try {
+    const r = await fetch(CONFIG.startCallUrl, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone: usDigits(), first: form.first.value, email: form.email.value, addr: form.addr.value, need: form.need.value }) });
+    const b = await r.json().catch(() => ({}));
+    if (r.status === 429) return done("This demo has placed too many calls for now. Use \"Talk in this browser\" instead.");
+    if (!r.ok || !b.call_id) return done("The phone call could not be started. Use \"Talk in this browser\" instead.");
+    id = b.call_id;
+  } catch { return done("The phone call could not be started. Check your connection, or use \"Talk in this browser\"."); }
+  for (let i = 0; i < 40; i++) {
+    await new Promise((res) => setTimeout(res, 1500));
+    let c; try { c = await (await fetch(CONFIG.startCallUrl + "?call_id=" + encodeURIComponent(id))).json(); } catch { continue; }
+    if (c.status === "ongoing") { stopClock(); tick(); live.classList.add("connected"); busy(false); return status("The assistant is on the line with you."); }
+    if (c.status === "ended") return done("Call ended. Send the form again to start another one.");
+    if (c.status === "not_connected" || c.status === "error")
+      return done(PHONE_FAIL[c.reason] || "The call could not reach your phone. Use \"Talk in this browser\" instead.");
+  }
+  done("Your phone did not connect within a minute. Use \"Talk in this browser\" instead.");
 }
 </script>
 </body>
