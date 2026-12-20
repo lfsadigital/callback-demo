@@ -140,7 +140,7 @@
 
   <ul class="notes">
     <li><b>Booking is real.</b> If you accept a time, a calendar invite goes to the email above.</li>
-    <li><b>Ask for a person on the phone call.</b> A real phone rings while you stay on the line. A browser call cannot be transferred, so there the assistant books instead and marks the lead as a priority.</li>
+    <li><b>Ask for a person on the phone call.</b> A real phone rings while you stay on the line. A browser call cannot be transferred, so there the assistant marks the request as a priority and offers to book.</li>
     <li><b>The browser call needs your microphone.</b></li>
   </ul>
   <p class="credit">Demo built by LFSA Digital. The roofing company is fictional.</p>
@@ -150,7 +150,7 @@
 // Filled in before publishing. A Retell public key is made to sit in page code: it only works from the allowed domain.
 const CONFIG = {
   publicKey: "public_key_8463f4aaf4d6e6df645a7",
-  agentId: "agent_f52cbface2540b79cd6c7224e9",
+  agentId: "agent_e340c17f237695168b5178a708",
   startCallUrl: "https://mgftwsbwgziieukqnexr.supabase.co/functions/v1/start-call"
 };
 const ready = !CONFIG.publicKey.includes("HERE");
@@ -172,8 +172,7 @@ function vars() {
     lead_email: form.email.value.trim(),
     property_address: form.addr.value.trim(),
     service_requested: form.need.value,
-    submitted_ago: "a few seconds ago",
-    call_channel: "web"
+    submitted_ago: "a few seconds ago"
   };
 }
 const usDigits = () => form.phone.value.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
