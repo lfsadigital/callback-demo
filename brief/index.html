@@ -93,6 +93,7 @@
           <li>It never checks the calendar before the person agrees to an inspection. In the first voice test it did, and it sounded pushy.</li>
           <li>It offers only times the calendar returned. If the person says "whatever works", it picks the earlier one.</li>
           <li>It confirms the address the estimator is going to, then reads the email back. Reading it aloud is what catches a typo in the form.</li>
+          <li>The invite carries the confirmed street address as its location, the phone number, and the roof problem in one line. The person on site reads the invite, not a dashboard.</li>
           <li>If the booking fails, it says so and tells the person someone will confirm by email today.</li>
           <li>The invite arrives by email within minutes. In the demo the calendar is mine, on an event named "Roof inspection".</li>
         </ul>
@@ -106,6 +107,7 @@
           <li>Warm transfer: the estimator hears two sentences about who is on the line before being connected.</li>
           <li>One attempt, 20 seconds of ringing. Then it says plainly that nobody picked up, marks the request as a priority, confirms the best number, and still offers the inspection.</li>
           <li>Every priority request posts a message to a Slack channel with the reason, name, phone, address and a summary, and lands in a "priority queue" view in the database.</li>
+          <li>The same channel gets a plain "Follow-up" for any call that ends without a booking, and for a booked call where the person asked something it could not answer. "Not now, call me at six" arrives with the time. "Do you offer financing?" arrives with the question, and the caller is told someone will get back to them before the visit.</li>
           <li>A browser call cannot be transferred to a phone number. Retell's transfer tool works on phone calls only. So the browser version has no transfer tool at all and goes straight to the priority callback.</li>
         </ul>
         <p><b>Not tested on a live call: a transfer that someone answers.</b> In the demo the transfer rings my own US mobile, and in every test I was already on the call, so it rang out. The failed path is tested four times; the answered path is configured and unproven.</p>
@@ -122,7 +124,7 @@
       </div>
     </details></li>
     <li><details>
-      <summary><b>What it costs per call</b><span>$0.12 to $0.15 a minute, measured on seven real calls. A full booking call cost $0.22 to $0.38.</span></summary>
+      <summary><b>What it costs per call</b><span>$0.12 to $0.15 a minute, measured on eleven real calls. A full booking call cost $0.22 to $0.38; one with a long argument in the middle cost $0.55.</span></summary>
       <div class="more">
         <div class="scroll"><table>
           <tr><th>Real call</th><th class="n">Length</th><th class="n">Cost</th></tr>
@@ -132,11 +134,15 @@
           <tr><td>Browser, full booking, address and phone on the invite</td><td class="n">1 min 57 s</td><td class="n">$0.245</td></tr>
           <tr><td>Phone, asks for a person, transfer unanswered, priority callback</td><td class="n">1 min 31 s</td><td class="n">$0.203</td></tr>
           <tr><td>Phone, reports a leak, transfer unanswered, then books</td><td class="n">2 min 25 s</td><td class="n">$0.349</td></tr>
+          <tr><td>Phone, full booking, caller argues over one question for two minutes</td><td class="n">3 min 55 s</td><td class="n">$0.545</td></tr>
+          <tr><td>Phone, "not now, call me back at six"</td><td class="n">0 min 30 s</td><td class="n">$0.076</td></tr>
+          <tr><td>Phone, angry caller who hangs up</td><td class="n">0 min 56 s</td><td class="n">$0.131</td></tr>
+          <tr><td>Browser, full booking with three questions from the caller</td><td class="n">2 min 36 s</td><td class="n">$0.327</td></tr>
         </table></div>
         <ul>
           <li>These are Retell's charges on the call record: voice platform, language model, voice, phone line and the post-call notes.</li>
-          <li>Small sample: every call was mine and cooperative. Not measured: voicemail, and a transfer that is answered, which bills both legs while they overlap.</li>
-          <li>The calendar reply is the main lever. Five business days of half-hour slots is about 85 time stamps the model reads on every turn after that. Asking for two days instead would cut it.</li>
+          <li>Small sample: every call was mine. Not measured: voicemail, and a transfer that is answered, which bills both legs while they overlap.</li>
+          <li>The calendar reply is the main lever. A week of half-hour slots was about 130 time stamps the model re-read on every turn. It now asks for today and the next two business days, about 40, and looks further only if those are full.</li>
           <li>Fixed cost: the outbound number, $2 a month.</li>
           <li>Testing has a cost too. Retell's text simulations came to about $0.11 per simulated conversation, close to a minute of real voice. I ran 34.</li>
         </ul>
