@@ -53,6 +53,10 @@
   .funnel { list-style:none; margin:0 0 18px; padding:0 }
   .funnel li { display:grid; grid-template-columns:8.5rem 1fr; gap:14px; padding:10px 0; border-bottom:1px solid var(--rule) }
   .funnel .num { font-family:var(--display); font-size:22px; color:var(--navy); font-variant-numeric:tabular-nums }
+  .shot { margin:22px 0 8px }
+  .shot img { display:block; width:100%; height:auto; border-radius:8px }
+  .shot figcaption { font-size:15px; color:var(--soft); margin-top:8px }
+  .funnel b { color:var(--navy) }
   .note { background:#eef5f9; padding:14px 16px; border-radius:8px; margin:18px 0 }
   .note p:last-child { margin:0 }
   .days { list-style:none; margin:0; padding:0 }
@@ -91,6 +95,7 @@
       <summary><b>How it books</b><span>It asks for a yes, reads the live calendar, offers two times, and says "booked" only after the calendar confirms.</span></summary>
       <div class="more">
         <ul>
+          <li>It starts when the web form is sent. The form posts the lead and the call goes out in seconds, with name, address and request already known.</li>
           <li>No calendar check before the person agrees. In the first voice test it checked early, and it sounded pushy.</li>
           <li>It offers only times the calendar returned.</li>
           <li>It confirms the street address and reads the email back. Reading aloud is what catches a typo in the form.</li>
@@ -147,18 +152,23 @@
     </details></li>
   </ul>
 
-  <h3>If someone else had a caller 80% built, would I finish it or replace it?</h3>
-  <p><b>Finish it. And finishing can mean moving it.</b> Most of that 80% is the script, the order of steps, the tools and the test calls. Those carry over, so a platform I would not choose is a reason to port the build, not to throw it away.</p>
+  <h3>A caller someone else left 80% built: finish or replace?</h3>
+  <p><b>Finish it.</b> The 80% already holds what took longest to learn: what the caller must say, in what order, and the test calls that prove it.</p>
+  <div class="scroll"><table>
+    <tr><th>What I find</th><th>What I do</th></tr>
+    <tr><td>Wrong wording, wrong settings, a missing tool</td><td>Fix it where it is</td></tr>
+    <tr><td>The platform cannot do the job: no warm transfer, no calendar</td><td>Move the script and the test calls to one that can. Still finishing</td></tr>
+    <tr><td>Nobody can say why it does what it does, and there are no test calls</td><td>Replace it</td></tr>
+  </table></div>
   <details>
-    <summary><b>How I would decide</b><span>What "done" means first, then real calls.</span></summary>
+    <summary><b>Why I think so</b><span>This caller was "80% built" after one evening. The other 20% only showed up on real calls.</span></summary>
     <div class="more">
-      <ol>
-        <li>Write down what "done" means and by when. The last 20% is only measurable against that.</li>
-        <li>Run real calls: a clean booking, "I don't know" answers, a price question, a request for a person, "stop calling".</li>
-        <li>Sort each failure. Wording, settings or a missing tool: fix it in place. A platform that cannot do the job (no warm transfer, no calendar): move the script, the flow and the test calls to one that can. That is still finishing.</li>
-        <li>Start over only when nobody can say why the build does what it does, and there are no test calls to check a change against.</li>
-      </ol>
-      <p>This build is the evidence. It was "80% built" after one evening. The rest came only from real calls: a question asked three times, a transfer ten seconds after "I can't connect you", a line in my own script that made it say "no problem" to everything. None of it showed in the prompt or in text simulations.</p>
+      <ul>
+        <li>It asked one question three times.</li>
+        <li>It said "I can't connect you", then transferred ten seconds later.</li>
+        <li>A line in my own script made it answer "no problem" to everything.</li>
+      </ul>
+      <p>None of it was visible in the prompt or in text simulations. So before deciding, I would write down what "done" means, then run real calls: a clean booking, a price question, a request for a person, "stop calling".</p>
     </div>
   </details>
 
@@ -166,42 +176,57 @@
   <p>Quote a price. Say whether a roof needs replacing or whether insurance will pay. Promise a start date. Invent a time slot or an answer. Pretend to be a person: it says it is an AI in its first sentence.</p>
 
   <h3>What production would add</h3>
-  <p>You said not to polish and that nothing needs to connect. Each of these depends on the firm's own systems and people, so building it against a demo form would be guesswork.</p>
-  <div class="scroll"><table>
+  <details>
+    <summary><b>Eight things left out on purpose</b><span>CRM, a real team behind the hand-off, retries, calling hours. Each depends on the firm's own systems, so building it against a demo would be guesswork.</span></summary>
+    <div class="more">
+      <div class="scroll"><table>
     <tr><th>In production</th><th>Today, in the test</th></tr>
     <tr><td>Every call lands in the firm's CRM as a contact, a note and a task: due now for a priority, due today for a follow-up</td><td>A database row and a Slack message. The row is already shaped for a CRM</td></tr>
     <tr><td>Hand-off to a team: who covers which area and hours, a ring group, and the alert addressed to the person who owns it</td><td>One phone rings, and one channel gets everything</td></tr>
     <tr><td>Retries for no-answers, with a text first</td><td>One call. If nobody answers, nothing follows</td></tr>
     <tr><td>Calling hours by the lead's time zone, and the firm's do-not-call list</td><td>"Stop calling" ends the call and is logged, but nothing blocks a second dial</td></tr>
     <tr><td>Consent stored with each lead</td><td>A checkbox on the form, no proof kept</td></tr>
-    <tr><td>The firm's real answers: weather, financing, warranty, service area</td><td>Six facts I wrote for a fictional company. Anything else becomes a follow-up</td></tr>
+    <tr><td>The firm's real answers: weather, financing, warranty, service area</td><td>A short fact sheet I made up for the demo company. Any other question becomes a follow-up</td></tr>
     <tr><td>Alerts as a card with buttons: call back, booked, done</td><td>One long line of text</td></tr>
     <tr><td>The test calls kept as a set and rerun after every script change</td><td>Rerun by hand, by me</td></tr>
   </table></div>
+    </div>
+  </details>
 </section>
 
 <section id="roofs">
   <h2>Piece two: roofs in ZIP 33510</h2>
   <p class="sub">You asked for 10. The list has 20, ranked: 11 houses and 9 commercial buildings. The first 10 are the answer.</p>
 
+  <p>Each line is one cut. The number is what was left after it.</p>
   <ol class="funnel">
-    <li><span class="num">531,647</span><span>parcels on the Hillsborough County Property Appraiser roll, 19 Dec 2026</span></li>
-    <li><span class="num">9,717</span><span>in ZIP 33510</span></li>
-    <li><span class="num">1,417 + 85</span><span>houses built 1999 to 2011, and commercial buildings built 1996 to 2008: first roof near the end of its life</span></li>
-    <li><span class="num">106 + 37</span><span>checked so far, street by street, against county roof permits since 2019</span></li>
-    <li><span class="num">61 + 10</span><span>with no roof permit</span></li>
-    <li><span class="num">20</span><span>that also show no new roof in the county's aerial photos, 2016 to 2025</span></li>
+    <li><span class="num">531,647</span><span><b>Every parcel in Hillsborough County.</b> The Property Appraiser's public roll gives owner, use and year built for each.</span></li>
+    <li><span class="num">9,717</span><span><b>In ZIP 33510.</b> The ZIP you named.</span></li>
   </ol>
-
+  <h3>Houses</h3>
+  <ol class="funnel">
+    <li><span class="num">8,422</span><span><b>Houses and townhouses.</b></span></li>
+    <li><span class="num">1,417</span><span><b>Built 1999 to 2011.</b> A shingle roof lasts 15 to 25 years in Florida, so the first roof on these is due now. Newer houses still have a good roof. On older ones the first roof went long ago, and no record says when.</span></li>
+    <li><span class="num">106</span><span><b>Checked so far: one whole street.</b> The county permit portal has to be read by hand, a street at a time. I started with Open Field Loop. The other 1,311 are next, not rejected.</span></li>
+    <li><span class="num">61</span><span><b>No roof permit since 2019.</b> Replacing a roof needs a permit. The 45 houses that pulled one are out, except one whose permit expired unfinished.</span></li>
+    <li><span class="num">21</span><span><b>Read in the county's aerial photos so far.</b> The permit portal only goes back to 2019, so I compared photos from 2016 to 2025. A new roof changes colour from one year to the next. 11 had a new roof and are out.</span></li>
+    <li><span class="num">11</span><span><b>On the list.</b> The 10 whose roof never changed, plus a neighbour with a tarp on its roof in the 2025 photo.</span></li>
+  </ol>
+  <figure class="shot">
+    <img src="roof-1.jpg" alt="Two aerial photos of the same house. In 2023 the roof is brown shingle. In 2025 a blue tarp covers the whole roof." width="846" height="420">
+    <figcaption>No. 1 on the list, centre of each photo. Left 2023, right 2025: a tarp over the whole roof, and a roof permit that expired unfinished in May 2025. Hillsborough County Property Appraiser aerials.</figcaption>
+  </figure>
+  <h3>Commercial buildings</h3>
+  <ol class="funnel">
+    <li><span class="num">387</span><span><b>Commercial parcels with a building.</b></span></li>
+    <li><span class="num">85</span><span><b>Built 1996 to 2008.</b> The roof is 18 to 30 years old, the age at which a commercial roof is usually redone.</span></li>
+    <li><span class="num">37</span><span><b>Checked so far: five streets.</b> The other 48 are next, not rejected.</span></li>
+    <li><span class="num">10</span><span><b>No roof permit since 2019.</b></span></li>
+    <li><span class="num">19</span><span><b>Read in the aerial photos.</b> Those 10, plus 9 of the largest buildings on other streets in case some dropped out.</span></li>
+    <li><span class="num">9</span><span><b>On the list.</b> Out: 6 the photos show redone, 2 that re-roofed in 2026 with a permit, 1 unreadable, 1 unclear and kept in reserve.</span></li>
+  </ol>
+  <h3>Behind the list</h3>
   <ul class="answers">
-    <li><details>
-      <summary><b>Why a permit check was not enough</b><span>About half the houses with no permit had a new roof anyway. Aerial photos caught them.</span></summary>
-      <div class="more">
-        <p>The county's online permit portal starts in 2019. The older system did not load on 19 or 21 Dec, from two networks, both outside the US. So "no permit" only proved "not replaced since 2019".</p>
-        <p>So I used the Property Appraiser's aerial photos, 2016 to 2025. A new roof changes colour and texture from one year to the next. Of 21 houses with no permit, 11 showed a new roof. They are off the list.</p>
-                <p>On a real engagement I would request the pre-2019 permits from the county and use the photos as the cross-check, not the other way round. If the old system opens from your network, that gap closes in an hour.</p>
-      </div>
-    </details></li>
     <li><details>
       <summary><b>Why now, per roof</b><span>Each row has its own reason: a tarp on the roof, a permit that expired unfinished, a purchase in the last year, a neighbour who just re-roofed.</span></summary>
       <div class="more">
@@ -224,13 +249,12 @@
       </div>
     </details></li>
     <li><details>
-      <summary><b>What is not proven</b><span>Replacements between 2005 and 2015, and homeowner phone numbers.</span></summary>
+      <summary><b>What is not proven</b><span>Roofs replaced before 2016, and phone numbers for homeowners.</span></summary>
       <div class="more">
         <ul>
-          <li>The photos start in 2016 and the portal in 2019. For earlier years the roof age is probable, not proven.</li>
-          <li>The aerial reading is by eye. It is evidence, not a record of work.</li>
-          <li>For owner-occupied houses there is a name and an address, no phone or email.</li>
-          <li>1,311 houses and 48 commercial buildings in the age band are not checked yet. They are the next streets, not rejects.</li>
+          <li><b>Before 2016.</b> The photos start in 2016 and the online permits in 2019. A roof replaced from 2005 to 2015 would pass both checks. The county's older permit system did not open on 19 or 21 Dec from my networks, both outside the US. If it opens from yours, this gap closes in an hour. Otherwise it is a records request to the county.</li>
+          <li><b>Phones.</b> County and state records give an owner's name and mailing address, never a phone. For companies the state registry names an officer, and four have a verified email. For a private homeowner the honest route is a letter or a knock. A paid lookup could add numbers; I did not run one.</li>
+          <li><b>The photos are read by eye.</b> Evidence, not a record of work.</li>
         </ul>
       </div>
     </details></li>
@@ -240,13 +264,48 @@
 
 <section id="how">
   <h2>How it got here</h2>
-  <p class="sub">Three days. The failures are the useful part.</p>
-  <ol class="days">
-    <li><span class="d">18 Dec</span><span>Brief arrives in the evening.</span></li>
-    <li><span class="d">19 Dec</span><span><b>Roofs.</b> County roll filtered to the ZIP and the age band. The permit portal blocked scripted reads, so I read it by hand. Aerial photos added when permits proved too shallow.<br><b>Caller.</b> Built that evening. The first voice call booked, and also asked one question three times, checked the calendar too early, and tried to transfer a browser call. The first phone call was worse: "I can't connect you", then a transfer ten seconds later.</span></li>
-    <li><span class="d">20 Dec</span><span>Fixed by structure, not by instruction: two agents, and the browser one has no transfer tool. On the phone, the tool speaks the hand-off line itself, so saying and doing are one step.</span></li>
-    <li><span class="d">21 Dec</span><span>Eleven real calls. Address and phone moved onto the invite. Follow-up alerts added. I played an angry caller and a stubborn one; the stubborn one made it invent an answer about weather, so it got the fact it was missing instead of another rule.</span></li>
-  </ol>
+  <p class="sub">From nothing on Friday night to this page. The failures are the useful part.</p>
+  <ul class="answers">
+    <li><details>
+      <summary><b>18 Dec, evening. The brief</b><span>Two pieces, due Monday. Nothing built.</span></summary>
+      <div class="more"><p>I chose a roofing company for the caller so both pieces tell one story: find the roofs, then answer the leads.</p></div>
+    </details></li>
+    <li><details>
+      <summary><b>19 Dec, day. From the county roll to 20 roofs</b><span>The permit check alone was wrong half the time. Aerial photos fixed it.</span></summary>
+      <div class="more"><ul>
+        <li>County roll downloaded and filtered to the ZIP and the age band.</li>
+        <li>The permit portal blocked scripted reads, so I read it by hand, street by street.</li>
+        <li>The older permit system would not load. I looked for another source and found the county's aerial photos.</li>
+        <li>20 roofs scored and ranked, with the decision-maker from the state corporate registry.</li>
+      </ul></div>
+    </details></li>
+    <li><details>
+      <summary><b>19 Dec, evening. First caller, first failures</b><span>It booked on the first voice call, and got three things wrong.</span></summary>
+      <div class="more"><ul>
+        <li>Retell's current docs read first. Then the agent, the form page and the database.</li>
+        <li>First voice call: one question asked three times, the calendar checked too early, a transfer attempted on a browser call.</li>
+        <li>The phone call never rang: my line could only receive. I bought an outbound number.</li>
+        <li>First phone call: "I can't connect you", then a transfer ten seconds later.</li>
+      </ul></div>
+    </details></li>
+    <li><details>
+      <summary><b>20 Dec. Fixed by structure, not by instruction</b><span>Two agents. The browser one has no transfer tool at all.</span></summary>
+      <div class="more"><ul>
+        <li>Script rewritten whole, not patched.</li>
+        <li>On the phone, the transfer tool speaks the hand-off line itself, so saying and doing are one step.</li>
+        <li>A rate limit, so a public page cannot be used to ring strangers.</li>
+      </ul></div>
+    </details></li>
+    <li><details>
+      <summary><b>21 Dec. Eleven real calls</b><span>I played a clean lead, an angry one and a stubborn one.</span></summary>
+      <div class="more"><ul>
+        <li>Address and phone moved onto the calendar invite.</li>
+        <li>Follow-up alerts for "call me later" and for questions it could not answer.</li>
+        <li>The stubborn caller got it to invent an answer about weather. It was missing a fact, so it got the fact instead of another rule.</li>
+        <li>Calendar reply cut from about 130 time stamps to 40.</li>
+      </ul></div>
+    </details></li>
+  </ul>
   <details style="margin-top:18px">
     <summary><b>The parts</b><span>What each piece runs on.</span></summary>
     <div class="more">
