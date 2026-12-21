@@ -15,22 +15,23 @@
     --display:"Playfair Display",Georgia,serif; --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   }
   * { box-sizing:border-box }
+  ::selection { background:var(--baby); color:var(--navy) }
   html { background:var(--paper); -webkit-text-size-adjust:100% }
   body { margin:0; color:var(--ink); font:400 17px/1.6 var(--body); -webkit-font-smoothing:antialiased }
   .wrap { max-width:46rem; margin:0 auto; padding:0 max(20px,env(safe-area-inset-left)) }
   header { background:var(--navy); color:var(--baby); padding:clamp(48px,9vw,88px) 0 clamp(36px,6vw,56px) }
-  .kicker { font-size:14px; font-weight:600; letter-spacing:.04em; margin:0 0 20px; color:var(--baby) }
   h1 { font-family:var(--display); font-weight:500; font-size:clamp(34px,7vw,54px); line-height:1.05; letter-spacing:-.015em; margin:0; color:#fff; text-wrap:balance }
   header p.lead { margin:22px 0 0; max-width:36rem; color:#d6ebf6 }
+  header p.by { margin:10px 0 0; font-size:15px; color:var(--baby) }
   .jump { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px }
-  .btn { display:inline-block; font-weight:600; font-size:16px; text-decoration:none; padding:13px 22px; border-radius:999px; border:2px solid var(--baby) }
+  .btn { display:inline-block; font-weight:600; font-size:17px; text-decoration:none; padding:13px 22px; border-radius:999px; border:2px solid var(--baby) }
   .btn.solid { background:var(--baby); color:var(--navy) }
   .btn.line { color:var(--baby) }
   .btn:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid #f2b705; outline-offset:3px }
   main section { padding:clamp(36px,6vw,56px) 0; border-bottom:1px solid var(--rule) }
   h2 { font-family:var(--display); font-weight:500; font-size:clamp(26px,4.6vw,34px); line-height:1.15; margin:0 0 6px; color:var(--navy) }
   .sub { margin:0 0 24px; color:var(--soft) }
-  h3 { font-size:17px; font-weight:600; margin:28px 0 8px; color:var(--navy) }
+  h3 { font-size:20px; font-weight:600; line-height:1.3; margin:36px 0 8px; color:var(--navy) }
   p { margin:0 0 14px }
   a { color:var(--baby-ink); text-underline-offset:3px }
   .answers { display:grid; gap:12px; margin:0; padding:0; list-style:none }
@@ -45,14 +46,14 @@
   .more ul, .more ol { margin:0 0 14px; padding-left:20px }
   .more li { margin-bottom:6px }
   .scroll { overflow-x:auto }
-  table { border-collapse:collapse; width:100%; font-size:15.5px; margin:4px 0 14px }
+  table { border-collapse:collapse; width:100%; font-size:15px; margin:4px 0 14px }
   th, td { text-align:left; padding:9px 12px 9px 0; border-bottom:1px solid var(--rule); vertical-align:top }
   th { font-weight:600; color:var(--navy); white-space:nowrap }
   td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; padding-right:0 }
   .funnel { list-style:none; margin:0 0 18px; padding:0 }
   .funnel li { display:grid; grid-template-columns:8.5rem 1fr; gap:14px; padding:10px 0; border-bottom:1px solid var(--rule) }
   .funnel .num { font-family:var(--display); font-size:22px; color:var(--navy); font-variant-numeric:tabular-nums }
-  .note { background:#eef5f9; border-left:4px solid var(--baby-ink); padding:14px 16px; border-radius:0 8px 8px 0; margin:18px 0 }
+  .note { background:#eef5f9; padding:14px 16px; border-radius:8px; margin:18px 0 }
   .note p:last-child { margin:0 }
   .days { list-style:none; margin:0; padding:0 }
   .days > li { display:grid; grid-template-columns:5.5rem 1fr; gap:14px; padding:14px 0; border-bottom:1px solid var(--rule) }
@@ -64,9 +65,9 @@
 <body>
 <header>
   <div class="wrap">
-    <p class="kicker">Luiz Almeida, LFSA Digital · for Chadwick, Gabrielle and Damon · 21 Dec 2026</p>
     <h1>A caller that rings in seconds, and 20 roofs worth a visit.</h1>
-    <p class="lead">Both pieces of the test on one page. Each answer is one line. Open any of them for the detail behind it.</p>
+    <p class="lead">Both pieces of the test on one page. Each answer is one line; open it for the detail.</p>
+    <p class="by">Luiz Almeida, LFSA Digital. For Chadwick, Gabrielle and Damon, 21 Dec 2026.</p>
     <div class="jump">
       <a class="btn solid" href="https://lfsadigital.github.io/callback-demo/">Try the caller</a>
       <a class="btn line" href="#roofs">See the roofs</a>
@@ -78,111 +79,110 @@
 
 <section id="caller">
   <h2>Piece one: the caller</h2>
-  <p class="sub">A person sends a web form. An AI assistant calls them within seconds, asks three questions, and books a free roof inspection or gets them a person.</p>
+  <p class="sub">A person sends a web form. An AI assistant calls within seconds, asks three questions, and books a free roof inspection or gets them a person.</p>
 
   <div class="note">
-    <p><b>What I assumed.</b> Your email names "a firm whose leads wait 15 hours to 2.5 days" but not its trade. I read it as a client of yours and used a roofing company, to match piece two. The company and the service are fields. Another trade is a change of three questions and four facts.</p>
+    <p><b>What I assumed.</b> Your email names a firm whose leads wait 15 hours to 2.5 days, but not its trade. I used a roofing company, to match piece two. Another trade is a change of three questions and a handful of facts.</p>
   </div>
 
   <h3>Your four questions</h3>
   <ul class="answers">
     <li><details>
-      <summary><b>How it books</b><span>It asks for a yes first, reads the live calendar, offers two times, and says "booked" only after the calendar confirms.</span></summary>
+      <summary><b>How it books</b><span>It asks for a yes, reads the live calendar, offers two times, and says "booked" only after the calendar confirms.</span></summary>
       <div class="more">
         <ul>
-          <li>It never checks the calendar before the person agrees to an inspection. In the first voice test it did, and it sounded pushy.</li>
-          <li>It offers only times the calendar returned. If the person says "whatever works", it picks the earlier one.</li>
-          <li>It confirms the address the estimator is going to, then reads the email back. Reading it aloud is what catches a typo in the form.</li>
-          <li>The invite carries the confirmed street address as its location, the phone number, and the roof problem in one line. The person on site reads the invite, not a dashboard.</li>
-          <li>If the booking fails, it says so and tells the person someone will confirm by email today.</li>
-          <li>The invite arrives by email within minutes. In the demo the calendar is mine, on an event named "Roof inspection".</li>
+          <li>No calendar check before the person agrees. In the first voice test it checked early, and it sounded pushy.</li>
+          <li>It offers only times the calendar returned.</li>
+          <li>It confirms the street address and reads the email back. Reading aloud is what catches a typo in the form.</li>
+          <li>The invite carries the address as its location, the phone number, and the roof problem in one line. Whoever goes on site reads the invite, not a dashboard.</li>
+          <li>If the booking fails, it says so, and a person confirms by email the same day.</li>
         </ul>
       </div>
     </details></li>
     <li><details>
-      <summary><b>How it hands off to a person</b><span>On a phone call it warm-transfers once. If nobody picks up, the request becomes a priority callback and the team is told at once.</span></summary>
+      <summary><b>How it hands off to a person</b><span>On the phone it warm-transfers once. If nobody picks up, the request becomes a priority callback and the team is told at once.</span></summary>
       <div class="more">
         <ul>
-          <li>Two triggers only: the person clearly asks for a person, or there is an active leak or emergency. A price question is not a trigger. It was, at first, and people who asked "how much?" got transferred.</li>
-          <li>Warm transfer: the estimator hears two sentences about who is on the line before being connected.</li>
-          <li>One attempt, 20 seconds of ringing. Then it says plainly that nobody picked up, marks the request as a priority, confirms the best number, and still offers the inspection.</li>
-          <li>Every priority request posts a message to a Slack channel with the reason, name, phone, address and a summary, and lands in a "priority queue" view in the database.</li>
-          <li>The same channel gets a plain "Follow-up" for any call that ends without a booking, and for a booked call where the person asked something it could not answer. "Not now, call me at six" arrives with the time. "Do you offer financing?" arrives with the question, and the caller is told someone will get back to them before the visit.</li>
-          <li>A browser call cannot be transferred to a phone number. Retell's transfer tool works on phone calls only. So the browser version has no transfer tool at all and goes straight to the priority callback.</li>
+          <li>Two triggers: the person asks for a person, or there is an active leak. A price question is not one. At first it was, and anyone who asked "how much?" got transferred.</li>
+          <li>Warm transfer: the estimator hears who is on the line before being connected.</li>
+          <li>One attempt, 20 seconds. Then it says nobody picked up, marks the request a priority, confirms the best number, and still offers the inspection.</li>
+          <li>Priority requests post to a Slack channel with reason, name, phone, address and a summary.</li>
+          <li>The same channel gets a "Follow-up" for any call that ends without a booking, or with a question it could not answer. "Call me at six" arrives with the time. "Do you offer financing?" arrives with the question, and the caller hears that someone will get back to them before the visit.</li>
+          <li>A browser call cannot be transferred to a phone: Retell's transfer works on phone calls only. So the browser version has no transfer tool and goes straight to the priority callback.</li>
         </ul>
-        <p><b>Not tested on a live call: a transfer that someone answers.</b> In the demo the transfer rings my own US mobile, and in every test I was already on the call, so it rang out. The failed path is tested four times; the answered path is configured and unproven.</p>
+        <p><b>Not tested on a live call: a transfer that someone answers.</b> The transfer rings my own mobile, and in every test I was already on the call. The unanswered path is tested four times; the answered one is configured and unproven.</p>
       </div>
     </details></li>
     <li><details>
-      <summary><b>Where the transcript goes</b><span>Recording, transcript and structured notes are stored by Retell and copied to a database row per call the moment the call is analysed.</span></summary>
+      <summary><b>Where the transcript goes</b><span>Retell keeps the recording and transcript. A structured copy lands in a database row the moment the call is analysed.</span></summary>
       <div class="more">
         <ul>
-          <li>One row per call in Supabase (Postgres): who, what they asked for, outcome, time booked, house or commercial, owner or not, roof problem, insurance, urgent or not, open questions, transfer result, priority and why, full transcript, recording link, cost.</li>
-          <li>The copy is pushed by a signed webhook. The receiving function rejects anything not signed by Retell.</li>
-          <li>For a real firm, the same row would go to the CRM they already use. You said nothing needs to connect to your systems, so I stopped at the database and Slack.</li>
+          <li>One row per call in Supabase (Postgres): who, outcome, time booked, property type, roof problem, insurance, open questions, transfer result, priority and why, transcript, recording link, cost.</li>
+          <li>Pushed by a signed webhook. Anything not signed by Retell is rejected.</li>
+          <li>For a real firm the same row goes to the CRM they already use.</li>
         </ul>
       </div>
     </details></li>
     <li><details>
-      <summary><b>What it costs per call</b><span>$0.12 to $0.15 a minute, measured on eleven real calls. A full booking call cost $0.22 to $0.38; one with a long argument in the middle cost $0.55.</span></summary>
+      <summary><b>What it costs per call</b><span>$0.12 to $0.15 a minute, measured on eleven real calls. A full booking call cost $0.22 to $0.38.</span></summary>
       <div class="more">
         <div class="scroll"><table>
           <tr><th>Real call</th><th class="n">Length</th><th class="n">Cost</th></tr>
-          <tr><td>Browser, full booking, first version</td><td class="n">2 min 58 s</td><td class="n">$0.377</td></tr>
-          <tr><td>Browser, full booking</td><td class="n">2 min 08 s</td><td class="n">$0.252</td></tr>
           <tr><td>Phone, full booking</td><td class="n">1 min 29 s</td><td class="n">$0.221</td></tr>
-          <tr><td>Browser, full booking, address and phone on the invite</td><td class="n">1 min 57 s</td><td class="n">$0.245</td></tr>
-          <tr><td>Phone, asks for a person, transfer unanswered, priority callback</td><td class="n">1 min 31 s</td><td class="n">$0.203</td></tr>
+          <tr><td>Browser, full booking</td><td class="n">1 min 57 s</td><td class="n">$0.245</td></tr>
+          <tr><td>Browser, full booking, three questions from the caller</td><td class="n">2 min 36 s</td><td class="n">$0.327</td></tr>
+          <tr><td>Browser, full booking, first version of the script</td><td class="n">2 min 58 s</td><td class="n">$0.377</td></tr>
+          <tr><td>Phone, full booking, caller argues one point for two minutes</td><td class="n">3 min 55 s</td><td class="n">$0.545</td></tr>
+          <tr><td>Phone, asks for a person, transfer unanswered</td><td class="n">1 min 31 s</td><td class="n">$0.203</td></tr>
           <tr><td>Phone, reports a leak, transfer unanswered, then books</td><td class="n">2 min 25 s</td><td class="n">$0.349</td></tr>
-          <tr><td>Phone, full booking, caller argues over one question for two minutes</td><td class="n">3 min 55 s</td><td class="n">$0.545</td></tr>
           <tr><td>Phone, "not now, call me back at six"</td><td class="n">0 min 30 s</td><td class="n">$0.076</td></tr>
           <tr><td>Phone, angry caller who hangs up</td><td class="n">0 min 56 s</td><td class="n">$0.131</td></tr>
-          <tr><td>Browser, full booking with three questions from the caller</td><td class="n">2 min 36 s</td><td class="n">$0.327</td></tr>
         </table></div>
         <ul>
-          <li>These are Retell's charges on the call record: voice platform, language model, voice, phone line and the post-call notes.</li>
-          <li>Small sample: every call was mine. Not measured: voicemail, and a transfer that is answered, which bills both legs while they overlap.</li>
-          <li>The calendar reply is the main lever. A week of half-hour slots was about 130 time stamps the model re-read on every turn. It now asks for today and the next two business days, about 40, and looks further only if those are full.</li>
-          <li>Fixed cost: the outbound number, $2 a month.</li>
-          <li>Testing has a cost too. Retell's text simulations came to about $0.11 per simulated conversation, close to a minute of real voice. I ran 34.</li>
+          <li>Retell's charges on the call record: voice platform, language model, voice, phone line, post-call notes. Plus $2 a month for the outbound number.</li>
+          <li>Small sample, and every call was mine. Not measured: voicemail, and an answered transfer, which bills both legs.</li>
+          <li>The calendar reply was the main lever. A week of slots was about 130 time stamps re-read on every turn. It now asks for today and the next two business days, about 40.</li>
         </ul>
       </div>
     </details></li>
   </ul>
 
   <h3>If someone else had a caller 80% built, would I finish it or replace it?</h3>
-  <p><b>Finish it. And finishing can mean moving it.</b> Most of that 80% is the script, the order of steps, the tools and the test calls. Those carry over to another platform, so a platform I would not choose is a reason to port the build, not to throw it away.</p>
+  <p><b>Finish it. And finishing can mean moving it.</b> Most of that 80% is the script, the order of steps, the tools and the test calls. Those carry over, so a platform I would not choose is a reason to port the build, not to throw it away.</p>
   <details>
-    <summary><b>How I would decide</b><span>Deadline and acceptance criteria first, then the same scripted calls I used here.</span></summary>
+    <summary><b>How I would decide</b><span>What "done" means first, then real calls.</span></summary>
     <div class="more">
       <ol>
         <li>Write down what "done" means and by when. The last 20% is only measurable against that.</li>
         <li>Run real calls: a clean booking, "I don't know" answers, a price question, a request for a person, "stop calling".</li>
-        <li>Sort each failure. Wording, settings or a missing tool: fix it where it is. A platform that cannot do the job (no warm transfer, no calendar, no way to lock an order of steps): move the script, the flow, the test calls and the data model to one that can. That is still finishing. This caller would take about a day to rebuild elsewhere, because the hard part was finding out what it must say and in what order.</li>
-        <li>Start over only when the build cannot be followed: nobody can say why it does what it does, and there are no test calls to check a change against. Somebody has to maintain it.</li>
+        <li>Sort each failure. Wording, settings or a missing tool: fix it in place. A platform that cannot do the job (no warm transfer, no calendar): move the script, the flow and the test calls to one that can. That is still finishing.</li>
+        <li>Start over only when nobody can say why the build does what it does, and there are no test calls to check a change against.</li>
       </ol>
-      <p>This build is the evidence. It was "80% built" after one evening. The rest came only from real calls: an insurance question asked three times, a transfer that came ten seconds after the agent said it could not transfer, an invite with the wrong title, a phone line that could not dial out. None of those were visible in the prompt or in text simulations.</p>
+      <p>This build is the evidence. It was "80% built" after one evening. The rest came only from real calls: a question asked three times, a transfer ten seconds after "I can't connect you", a line in my own script that made it say "no problem" to everything. None of it showed in the prompt or in text simulations.</p>
     </div>
   </details>
 
   <h3>What it will not do</h3>
-  <p>Quote a price or a range. Say whether a roof needs replacing or whether insurance will pay. Promise a start date. Invent a time slot. Pretend to be a person: it says it is an AI in its first sentence and again if asked.</p>
+  <p>Quote a price. Say whether a roof needs replacing or whether insurance will pay. Promise a start date. Invent a time slot or an answer. Pretend to be a person: it says it is an AI in its first sentence.</p>
 
-  <h3>Left out on purpose, and needed before real leads</h3>
-  <p>Your brief said nothing needs to connect to your systems and not to polish. Each of these depends on the firm's own lead source or CRM, so building them against a demo form would be guesswork.</p>
+  <h3>What production would add</h3>
+  <p>You said not to polish and that nothing needs to connect. Each of these depends on the firm's own systems and people, so building it against a demo form would be guesswork.</p>
   <div class="scroll"><table>
-    <tr><th>Missing</th><th>Why it waits for a real firm</th></tr>
-    <tr><td>Consent stored with each lead</td><td>The demo form has the consent checkbox but keeps no proof. The record belongs where the firm's leads already live.</td></tr>
-    <tr><td>Calling hours and a do-not-call list</td><td>Needs the lead's time zone and the firm's existing opt-out list. Today "stop calling" ends the call and is logged, but nothing blocks a second dial.</td></tr>
-    <tr><td>Retries for no-answers</td><td>How many, how far apart, and whether a text goes first are the firm's call.</td></tr>
-    <tr><td>CRM connection</td><td>One webhook once the CRM is named. The call record is already structured for it.</td></tr>
-    <tr><td>A transfer line that is a team</td><td>The demo rings one phone. A real one needs a ring group and its hours.</td></tr>
+    <tr><th>In production</th><th>Today, in the test</th></tr>
+    <tr><td>Every call lands in the firm's CRM as a contact, a note and a task: due now for a priority, due today for a follow-up</td><td>A database row and a Slack message. The row is already shaped for a CRM</td></tr>
+    <tr><td>Hand-off to a team: who covers which area and hours, a ring group, and the alert addressed to the person who owns it</td><td>One phone rings, and one channel gets everything</td></tr>
+    <tr><td>Retries for no-answers, with a text first</td><td>One call. If nobody answers, nothing follows</td></tr>
+    <tr><td>Calling hours by the lead's time zone, and the firm's do-not-call list</td><td>"Stop calling" ends the call and is logged, but nothing blocks a second dial</td></tr>
+    <tr><td>Consent stored with each lead</td><td>A checkbox on the form, no proof kept</td></tr>
+    <tr><td>The firm's real answers: weather, financing, warranty, service area</td><td>Six facts I wrote for a fictional company. Anything else becomes a follow-up</td></tr>
+    <tr><td>Alerts as a card with buttons: call back, booked, done</td><td>One long line of text</td></tr>
+    <tr><td>The test calls kept as a set and rerun after every script change</td><td>Rerun by hand, by me</td></tr>
   </table></div>
 </section>
 
 <section id="roofs">
   <h2>Piece two: roofs in ZIP 33510</h2>
-  <p class="sub">You asked for 10. The list has 20, ranked, best first: 11 houses and 9 commercial buildings. The first 10 are the answer to the brief.</p>
+  <p class="sub">You asked for 10. The list has 20, ranked: 11 houses and 9 commercial buildings. The first 10 are the answer.</p>
 
   <ol class="funnel">
     <li><span class="num">531,647</span><span>parcels on the Hillsborough County Property Appraiser roll, 19 Dec 2026</span></li>
@@ -197,10 +197,9 @@
     <li><details>
       <summary><b>Why a permit check was not enough</b><span>About half the houses with no permit had a new roof anyway. Aerial photos caught them.</span></summary>
       <div class="more">
-        <p>The county's online permit portal starts in 2019. The older system, 2005 to early 2021, did not load on 19 Dec, from two networks and two browsers. So "no permit" only proved "not replaced since 2019".</p>
-        <p>The alternative was the Property Appraiser's own aerial photos, eight years between 2016 and 2025 at 15 cm resolution. A new roof changes colour and texture from one year to the next. Of 21 houses with no permit, 11 showed a new roof, most between 2019 and 2021, after Hurricane Irma. They are off the list.</p>
-        <p>Two commercial roofs that looked worn in the 2025 photo pulled a re-roof permit in early 2026. They are off the list too, and they suggest the photo does find roofs at the end of their life.</p>
-        <p>On a real engagement I would file a records request with the county for the pre-2019 permits and use the photos as the cross-check, not the other way round.</p>
+        <p>The county's online permit portal starts in 2019. The older system did not load on 19 or 21 Dec, from two networks, both outside the US. So "no permit" only proved "not replaced since 2019".</p>
+        <p>So I used the Property Appraiser's aerial photos, 2016 to 2025. A new roof changes colour and texture from one year to the next. Of 21 houses with no permit, 11 showed a new roof. They are off the list.</p>
+                <p>On a real engagement I would request the pre-2019 permits from the county and use the photos as the cross-check, not the other way round. If the old system opens from your network, that gap closes in an hour.</p>
       </div>
     </details></li>
     <li><details>
@@ -236,17 +235,17 @@
       </div>
     </details></li>
   </ul>
-  <p style="margin-top:18px">The ranked table of 20, with the record behind each row, is attached to the email. It has owner names and addresses, so it is not on this public page.</p>
+  <p style="margin-top:18px">The ranked table of 20 is in the sheet linked in the email. It has owner names and addresses, so it is not on this public page.</p>
 </section>
 
 <section id="how">
   <h2>How it got here</h2>
-  <p class="sub">Three days, in order. The failures are the useful part.</p>
+  <p class="sub">Three days. The failures are the useful part.</p>
   <ol class="days">
     <li><span class="d">18 Dec</span><span>Brief arrives in the evening.</span></li>
-    <li><span class="d">19 Dec</span><span><b>Roofs.</b> County roll filtered to the ZIP and the age band. Permit portal read street by street; it blocked scripted reads, so I stopped scripting and read it by hand. Aerial photos added when the permits proved too shallow. List of 20 scored and ranked.<br><b>Caller.</b> Retell's current docs read first, then the agent, the form page and the database built. First voice call that night: it booked, and it also repeated a question three times, checked the calendar too early, and tried to transfer a browser call. Script rewritten whole, not patched. The phone call never rang: the line I had could only receive, so I bought an outbound number. The first phone call exposed the worst bug: "I can't connect you", then a transfer ten seconds later.</span></li>
-    <li><span class="d">20 Dec</span><span>Fixed by structure, not by instruction: two agents, and the browser one has no transfer tool. On the phone one, the tool speaks the hand-off line itself, so saying and doing are one step. Repeated text simulations to measure consistency, until they used up the test credit.</span></li>
-    <li><span class="d">21 Dec</span><span>Two clean real calls, phone and browser. Then a shorter opening, the callback number confirmed and sent to the team, and the address confirmed before booking.</span></li>
+    <li><span class="d">19 Dec</span><span><b>Roofs.</b> County roll filtered to the ZIP and the age band. The permit portal blocked scripted reads, so I read it by hand. Aerial photos added when permits proved too shallow.<br><b>Caller.</b> Built that evening. The first voice call booked, and also asked one question three times, checked the calendar too early, and tried to transfer a browser call. The first phone call was worse: "I can't connect you", then a transfer ten seconds later.</span></li>
+    <li><span class="d">20 Dec</span><span>Fixed by structure, not by instruction: two agents, and the browser one has no transfer tool. On the phone, the tool speaks the hand-off line itself, so saying and doing are one step.</span></li>
+    <li><span class="d">21 Dec</span><span>Eleven real calls. Address and phone moved onto the invite. Follow-up alerts added. I played an angry caller and a stubborn one; the stubborn one made it invent an answer about weather, so it got the fact it was missing instead of another rule.</span></li>
   </ol>
   <details style="margin-top:18px">
     <summary><b>The parts</b><span>What each piece runs on.</span></summary>
