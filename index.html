@@ -246,7 +246,7 @@ async function startPhone() {
     const r = await fetch(CONFIG.startCallUrl, { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ phone: usDigits(), first: form.first.value, email: form.email.value, addr: form.addr.value, need: form.need.value }) });
     const b = await r.json().catch(() => ({}));
-    if (r.status === 429) return done("This demo has placed too many calls for now. Use \"Talk in this browser\" instead.");
+    if (r.status === 429) return done("This demo allows three phone calls per number each hour, and that limit is reached. Use \"Talk in this browser\" now, or try the phone again later.");
     if (!r.ok || !b.call_id) return done("The phone call could not be started. Use \"Talk in this browser\" instead.");
     id = b.call_id;
   } catch { return done("The phone call could not be started. Check your connection, or use \"Talk in this browser\"."); }
